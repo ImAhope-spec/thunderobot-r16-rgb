@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="12" y="12" width="488" height="488" rx="108" fill="#111216"/>
+  <linearGradient id="led" x2="1" y2=".4">
+    <stop stop-color="#ff488a"/>
+    <stop offset=".5" stop-color="#ad8aff"/>
+    <stop offset="1" stop-color="#32dcff"/>
+  </linearGradient>
+  <g transform="translate(112 51) scale(.9)">
+    <path fill="none" stroke="url(#led)" stroke-width="14"
+      d="M160 9 C111 9 71 49 30 101 C4 136 0 196 16 252
+         Q30 303 60 377 Q63 387 72 394 Q99 417 144 442
+         Q160 451 176 442 Q221 417 248 394 Q257 387 260 377
+         Q290 303 304 252 C320 196 316 136 290 101 C249 49 209 9 160 9Z"/>
+    <path fill="url(#led)"
+      d="M20 219 Q160 250 300 219 Q300 231 296 238
+         Q262 248 202 260 C177 265 174 279 174 311
+         L171 443 Q160 448 149 443 L146 311 C146 279 143 265 118 260
+         Q58 248 24 238 Q20 231 20 219Z"/>
+  </g>
+</svg>

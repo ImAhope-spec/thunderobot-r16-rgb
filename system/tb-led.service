@@ -1,0 +1,14 @@
+[Unit]
+Description=Thunderobot keyboard backlight
+After=systemd-modules-load.service local-fs.target
+
+[Service]
+Type=oneshot
+User=@USER@
+SupplementaryGroups=@GROUP@
+ExecStartPre=+/usr/bin/modprobe thunderobot
+ExecStartPre=+/usr/local/libexec/tb-rgb-permissions @GROUP@
+ExecStart=/usr/local/bin/tb-rgb-apply
+
+[Install]
+WantedBy=multi-user.target

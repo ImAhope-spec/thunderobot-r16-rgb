@@ -1,0 +1,2 @@
+# The LED attributes live under /sys/kernel, outside the device tree.
+ACTION=="add|change", SUBSYSTEM=="module", KERNEL=="thunderobot", RUN+="/usr/local/libexec/tb-rgb-permissions @GROUP@"

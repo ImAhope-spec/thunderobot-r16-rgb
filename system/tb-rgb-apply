@@ -1,0 +1,55 @@
+#!/usr/bin/python3
+"""Применяет цвета, сохранённые GUI (tb_rgb.py), к подсветке. Без Qt."""
+import json
+import re
+import sys
+import time
+from pathlib import Path
+
+LED = Path("/sys/kernel/thunderobot/led")
+# Должно совпадать с ZONES в tb_rgb.py
+ZONES = {"LEFT": 5, "CENTER": 4, "RIGHT": 3, "LOGO": 8}
+MODE_STATIC = 1
+HW_BRIGHTNESS = 15
+DEFAULT = "ff00ff"
+
+
+def load_colors(path):
+    colors = {z: DEFAULT for z in ZONES}
+    try:
+        saved = json.loads(path.read_text()).get("colors", {})
+    except (OSError, ValueError, AttributeError):
+        return colors
+    for zone in ZONES:
+        value = str(saved.get(zone, "")).lstrip("#").lower()
+        if re.fullmatch(r"[0-9a-f]{6}", value):
+            colors[zone] = value
+    return colors
+
+
+def put(name, value):
+    (LED / name).write_text(str(value))
+
+
+def main():
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / ".config/thunderobot-rgb/state.json"
+    for _ in range(50):
+        if LED.is_dir():
+            break
+        time.sleep(0.1)
+    else:
+        print("thunderobot: нет /sys/kernel/thunderobot/led", file=sys.stderr)
+        return 1
+
+    colors = load_colors(path)
+    for zone, zone_id in ZONES.items():
+        put("zone", zone_id)
+        put("mode", MODE_STATIC)
+        put("color", colors[zone])
+        put("brightness", HW_BRIGHTNESS)
+        put("apply", 1)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

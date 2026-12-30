@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+group=${1:?missing LED group}
+cd /sys/kernel/thunderobot/led
+set -- zone mode color brightness apply
+/usr/bin/chgrp "$group" "$@"
+/usr/bin/chmod g+w "$@"
