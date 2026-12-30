@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Thunderobot RGB",
+  "version": "0.1.0",
+  "identifier": "com.thunderobot.rgb",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "title": "Thunderobot RGB",
+      "width": 920, "height": 540,
+      "minWidth": 640, "minHeight": 460,
+      "decorations": false,
+      "visible": false,
+      "transparent": false,
+      "backgroundColor": "#111114"
+    }],
+    "security": {
+      "csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": { "active": false, "icon": ["icons/icon.png"] }
+}
